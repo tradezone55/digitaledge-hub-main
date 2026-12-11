@@ -36,6 +36,11 @@
   .lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;font-family:var(--mono);font-size:12px}
   .lang button{background:transparent;border:0;color:var(--dim);padding:8px 11px;cursor:pointer;min-height:36px}
   .lang button.active{background:var(--accent-fill);color:var(--ink);font-weight:500}
+  .menu-btn{display:none;align-items:center;justify-content:center;width:44px;height:44px;padding:0;background:transparent;border:1.5px solid var(--line);border-radius:12px;color:var(--ink);cursor:pointer}
+  .menu-btn svg{display:block}
+  .menu-btn .x{display:none}
+  .nav.open .menu-btn .bars{display:none}
+  .nav.open .menu-btn .x{display:block}
   .signin{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1.5px solid var(--cyan);border-radius:999px;color:var(--ink);text-decoration:none;font-weight:600;font-size:14px}
 
   /* hero */
@@ -128,7 +133,13 @@
   .foot-note{margin-top:18px;font-size:14px;color:var(--dim)}
 
   :focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:4px}
-  @media (max-width:860px){ .links{display:none} .nav-right{margin-left:auto} }
+  @media (max-width:860px){
+    .links{display:none} .nav-right{margin-left:auto} .menu-btn{display:inline-flex}
+    /* phone menu: the same links, stacked under the bar when the button is open */
+    .nav.open .links{display:flex;flex-direction:column;gap:0;order:3;width:100%;margin:4px 0 0;border-top:1px solid var(--line)}
+    .nav.open .links a{padding:14px 4px;font-size:17px;border-bottom:1px solid var(--line)}
+    .nav.open .links a:last-child{border-bottom:0}
+  }
   @media (max-width:520px){ .free{padding:28px 18px} .card{padding:26px} .nav-right{width:100%;justify-content:space-between} }
   @media (prefers-reduced-motion:reduce){
     *{animation:none!important;transition:none!important} html{scroll-behavior:auto}
@@ -144,7 +155,7 @@
       <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><polygon points="17,2 30,9.5 30,24.5 17,32 4,24.5 4,9.5" fill="none" stroke="#FF2D95" stroke-width="2.4"/><polygon points="17,10 23.5,13.7 23.5,20.3 17,24 10.5,20.3 10.5,13.7" fill="#3FD0FF"/></svg>
       <span>DIGITALEDGE</span>
     </a>
-    <nav class="links" aria-label="Main">
+    <nav class="links" id="main-links" aria-label="Main">
       <a href="#plans" data-i18n="nav_plans">Courses and plans</a>
       <a href="#free" data-i18n="nav_free">Free practice</a>
       <a href="https://nexus.digitaledgeprep.com/careers" data-i18n="nav_careers">Careers</a>
@@ -159,6 +170,10 @@
         <button type="button" id="btn-ht" aria-pressed="false" onclick="setLang('ht')">HT</button>
       </div>
       <a class="signin" href="https://nexus.digitaledgeprep.com/portal" data-i18n="nav_signin">Sign in</a>
+      <button type="button" class="menu-btn" id="menu-btn" aria-controls="main-links" aria-expanded="false" aria-label="Menu">
+        <svg class="bars" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 6h16M3 11h16M3 16h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="x" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M5 5l12 12M17 5L5 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
     </div>
   </div>
 </header>
@@ -279,7 +294,7 @@
 <script>
   const I18N={
     en:{
-      nav_plans:"Courses and plans",nav_free:"Free practice",nav_careers:"Careers",nav_about:"About",nav_support:"Support",nav_signin:"Sign in",
+      nav_plans:"Courses and plans",nav_free:"Free practice",nav_careers:"Careers",nav_menu:"Menu",nav_about:"About",nav_support:"Support",nav_signin:"Sign in",
       h1a:"Pass your IT certification.",h1b:"Learn it for real.",
       subline:"Interactive, multilingual training for anyone: on your own, sponsored by an employer, or with your whole class. Built by an active networking instructor.",
       try_cta:"Try 10 free questions",pick_cta:"Pick a course",
@@ -301,7 +316,7 @@
       foot:"Built by an active networking instructor · Prince George's Community College"
     },
     es:{
-      nav_plans:"Cursos y planes",nav_free:"Práctica gratis",nav_careers:"Carreras",nav_about:"Acerca de",nav_support:"Soporte",nav_signin:"Iniciar sesión",
+      nav_plans:"Cursos y planes",nav_free:"Práctica gratis",nav_careers:"Carreras",nav_menu:"Menú",nav_about:"Acerca de",nav_support:"Soporte",nav_signin:"Iniciar sesión",
       h1a:"Aprueba tu certificación de TI.",h1b:"Apréndela de verdad.",
       subline:"Entrenamiento interactivo y multilingüe para cualquiera: por tu cuenta, patrocinado por tu empleador o con toda tu clase. Creado por un instructor activo de redes.",
       try_cta:"Prueba 10 preguntas gratis",pick_cta:"Elige un curso",
@@ -323,7 +338,7 @@
       foot:"Creado por un instructor activo de redes · Prince George's Community College"
     },
     fr:{
-      nav_plans:"Cours et formules",nav_free:"Pratique gratuite",nav_careers:"Carrières",nav_about:"À propos",nav_support:"Support",nav_signin:"Se connecter",
+      nav_plans:"Cours et formules",nav_free:"Pratique gratuite",nav_careers:"Carrières",nav_menu:"Menu",nav_about:"À propos",nav_support:"Support",nav_signin:"Se connecter",
       h1a:"Réussis ta certification IT.",h1b:"Apprends-la pour de vrai.",
       subline:"Une formation interactive et multilingue pour tous : seul, parrainé par ton employeur ou avec toute ta classe. Créée par un instructeur actif en réseautique.",
       try_cta:"Essaie 10 questions gratuites",pick_cta:"Choisis un cours",
@@ -345,7 +360,7 @@
       foot:"Créé par un instructeur actif en réseautique · Prince George's Community College"
     },
     ht:{
-      nav_plans:"Kou ak plan",nav_free:"Pratik gratis",nav_careers:"Karyè",nav_about:"Konsènan",nav_support:"Sipò",nav_signin:"Konekte",
+      nav_plans:"Kou ak plan",nav_free:"Pratik gratis",nav_careers:"Karyè",nav_menu:"Meni",nav_about:"Konsènan",nav_support:"Sipò",nav_signin:"Konekte",
       h1a:"Pase sètifikasyon IT ou.",h1b:"Aprann li pou tout bon.",
       subline:"Fòmasyon entèraktif nan plizyè lang pou tout moun: poukont ou, ak sipò patwon ou, oswa ak tout klas ou. Kreye pa yon enstriktè aktif nan rezo.",
       try_cta:"Eseye 10 kesyon gratis",pick_cta:"Chwazi yon kou",
@@ -380,8 +395,19 @@
       b.classList.toggle('active',l===code);
       b.setAttribute('aria-pressed',l===code?'true':'false');
     });
+    document.getElementById('menu-btn').setAttribute('aria-label',d.nav_menu||'Menu');
     try{localStorage.setItem('de_lang',l)}catch(e){}
   }
+
+  // phone menu: the button opens/closes the stacked links; a link tap or Esc closes it
+  (function(){
+    const nav=document.querySelector('header.nav'),btn=document.getElementById('menu-btn');
+    const set=open=>{nav.classList.toggle('open',open);btn.setAttribute('aria-expanded',open?'true':'false')};
+    btn.addEventListener('click',()=>set(!nav.classList.contains('open')));
+    document.querySelectorAll('#main-links a').forEach(a=>a.addEventListener('click',()=>set(false)));
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){set(false);btn.focus()}});
+    window.addEventListener('resize',()=>{if(window.innerWidth>860)set(false)});
+  })();
 
   // restore language choice carried from free-practice page (or prior visit)
   try{const saved=localStorage.getItem('de_lang');if(saved&&saved!=='en'&&I18N[saved])setLang(saved);}catch(e){}
